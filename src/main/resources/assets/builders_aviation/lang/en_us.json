@@ -1,0 +1,20 @@
+{
+  "item.builders_aviation.aviator_helmet": "Aviator Helmet",
+  "effect.builders_aviation.aviation": "Ready for Takeoff",
+  "effect.builders_aviation.flight_cooldown": "Grounded",
+  "tooltip.builders_aviation.aviator_helmet.title": "Ready for Takeoff!",
+  "tooltip.builders_aviation.aviator_helmet.description": "Enables temporary survival flight.",
+  "tooltip.builders_aviation.aviator_helmet.controls": "Double-tap Jump to toggle flight.",
+  "tooltip.builders_aviation.flight.available": "Flight available: %s",
+  "tooltip.builders_aviation.flight.remaining": "Flight remaining: %s",
+  "tooltip.builders_aviation.flight.cooldown": "Grounded: %s",
+  "config.builders_aviation.title": "Builder's Aviation – Settings",
+  "config.builders_aviation.flight_duration": "Flight duration (1–1440 min)",
+  "config.builders_aviation.cooldown": "Cooldown (1–1440 min)",
+  "config.builders_aviation.inactivity": "Inactivity reset (1–10080 min)",
+  "config.builders_aviation.slow_falling": "Slow falling (1–300 sec)",
+  "config.builders_aviation.restart_required": "Changes take effect when re-entering the world.",
+  "config.builders_aviation.reset": "Reset to Defaults",
+  "config.builders_aviation.invalid_value": "Invalid value. Check the allowed range.",
+  "config.builders_aviation.save_failed": "Could not save settings."
+}

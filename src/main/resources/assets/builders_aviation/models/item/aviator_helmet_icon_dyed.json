@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "builders_aviation:item/aviator_helmet_icon_dye",
+    "layer1": "builders_aviation:item/aviator_helmet_icon_overlay"
+  }
+}

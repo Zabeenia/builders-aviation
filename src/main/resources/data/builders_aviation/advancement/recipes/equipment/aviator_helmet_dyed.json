@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_aviator_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {"items": "builders_aviation:aviator_helmet"}
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "builders_aviation:aviator_helmet_dyed"
+      }
+    }
+  },
+  "requirements": [
+    ["has_the_recipe", "has_aviator_helmet"]
+  ],
+  "rewards": {
+    "recipes": [
+      "builders_aviation:aviator_helmet_dyed"
+    ]
+  }
+}

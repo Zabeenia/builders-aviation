@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LGL",
+    "BHB",
+    "WPW"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "G": "minecraft:glass_pane",
+    "B": "minecraft:lapis_lazuli",
+    "H": "minecraft:iron_helmet",
+    "W": "minecraft:gray_wool",
+    "P": "minecraft:phantom_membrane"
+  },
+  "result": {
+    "id": "builders_aviation:aviator_helmet",
+    "count": 1
+  }
+}

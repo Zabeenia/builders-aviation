@@ -1,0 +1,20 @@
+{
+  "item.builders_aviation.aviator_helmet": "Fliegerhelm",
+  "effect.builders_aviation.aviation": "Startklar",
+  "effect.builders_aviation.flight_cooldown": "Flugverbot",
+  "tooltip.builders_aviation.aviator_helmet.title": "Startklar!",
+  "tooltip.builders_aviation.aviator_helmet.description": "Verleiht zeitlich begrenzte Flugfähigkeit.",
+  "tooltip.builders_aviation.aviator_helmet.controls": "Zweimal Springen zum Umschalten.",
+  "tooltip.builders_aviation.flight.available": "Flugzeit verfügbar: %s",
+  "tooltip.builders_aviation.flight.remaining": "Verbleibende Flugzeit: %s",
+  "tooltip.builders_aviation.flight.cooldown": "Flugverbot: %s",
+  "config.builders_aviation.title": "Builder's Aviation – Einstellungen",
+  "config.builders_aviation.flight_duration": "Flugzeit (1–1440 Min.)",
+  "config.builders_aviation.cooldown": "Wartezeit (1–1440 Min.)",
+  "config.builders_aviation.inactivity": "Inaktivitätsreset (1–10080 Min.)",
+  "config.builders_aviation.slow_falling": "Fallschutz (1–300 Sek.)",
+  "config.builders_aviation.restart_required": "Änderungen nach erneutem Laden der Welt wirksam.",
+  "config.builders_aviation.reset": "Standardwerte",
+  "config.builders_aviation.invalid_value": "Ungültiger Wert. Bitte Wertebereich prüfen.",
+  "config.builders_aviation.save_failed": "Speichern fehlgeschlagen."
+}

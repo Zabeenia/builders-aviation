@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "builders_aviation",
+	"version": "${version}",
+	"name": "Builder's Aviation - Survival Flight",
+	"description": "Ready for takeoff! Take your building adventures to new heights with a stylish helmet and configurable survival flight. Because creativity shouldn't be grounded.",
+	"authors": [
+		"Zabeenia"
+	],
+	"contact": {
+		"homepage": "https://modrinth.com/project/builders-aviation",
+		"sources": "https://github.com/Zabeenia/builders-aviation"
+	},
+	"license": "ARR",
+	"icon": "assets/builders_aviation/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"zabeenia.buildersaviation.BuilderSAviationSurvivalFlight"
+		],
+		"client": [
+			"zabeenia.buildersaviation.client.BuilderSAviationSurvivalFlightClient"
+		],
+		"modmenu": [
+			"zabeenia.buildersaviation.client.config.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"builders_aviation.mixins.json",
+		{
+			"config": "builders_aviation.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

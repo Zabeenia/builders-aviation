@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_dye",
+  "category": "equipment",
+  "target": "builders_aviation:aviator_helmet",
+  "dye": "#minecraft:dyes",
+  "result": {
+    "id": "builders_aviation:aviator_helmet"
+  }
+}
