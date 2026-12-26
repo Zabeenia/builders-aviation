@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "builders_aviation:aviator_helmet"
+    "builders_aviation:aviator_helmet",
+    "builders_aviation:cooking_pot_helmet"
   ]
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "builders_aviation:item/cooking_pot_helmet_icon"
+  }
+}

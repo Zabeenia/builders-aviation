@@ -16,5 +16,9 @@
   "config.builders_aviation.restart_required": "Changes take effect when re-entering the world.",
   "config.builders_aviation.reset": "Reset to Defaults",
   "config.builders_aviation.invalid_value": "Invalid value. Check the allowed range.",
-  "config.builders_aviation.save_failed": "Could not save settings."
+  "config.builders_aviation.save_failed": "Could not save settings.",
+  "item.builders_aviation.cooking_pot_helmet": "Cooking Pot Helmet",
+  "tooltip.builders_aviation.cooking_pot_helmet.title": "The Fantastic Flying Fettucini Brothers",
+  "tooltip.builders_aviation.cooking_pot_helmet.subtitle": "would be jealous!",
+  "tooltip.builders_aviation.cooking_pot_helmet.description": "No cannon required!"
 }

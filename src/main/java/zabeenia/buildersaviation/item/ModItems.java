@@ -50,6 +50,36 @@ public class ModItems {
                     )
     );
 
+    public static final Item COOKING_POT_HELMET = register(
+            "cooking_pot_helmet",
+            new Item.Properties()
+                    .stacksTo(1)
+                    .component(
+                            DataComponents.EQUIPPABLE,
+                            Equippable.builder(EquipmentSlot.HEAD)
+                                    .setAsset(ResourceKey.create(
+                                            EquipmentAssets.ROOT_ID,
+                                            BuilderSAviationSurvivalFlight.id("cooking_pot_helmet")
+                                    ))
+                                    .setDamageOnHurt(false)
+                                    .build()
+                    )
+                    // Übersetzbarer Easter-Egg-Tooltip
+                    .component(
+                            DataComponents.LORE,
+                            new ItemLore(List.of(
+                                    Component.translatable("tooltip.builders_aviation.cooking_pot_helmet.title")
+                                            .withStyle(style -> style.withColor(ChatFormatting.AQUA).withItalic(false)),
+                                    Component.translatable("tooltip.builders_aviation.cooking_pot_helmet.subtitle")
+                                            .withStyle(style -> style.withColor(ChatFormatting.AQUA).withItalic(false)),
+                                    Component.translatable("tooltip.builders_aviation.cooking_pot_helmet.description")
+                                            .withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(false)),
+                                    Component.translatable("tooltip.builders_aviation.aviator_helmet.controls")
+                                            .withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(false))
+                            ))
+                    )
+    );
+
     private static Item register(String name, Item.Properties properties) {
 
         ResourceKey<Item> key = ResourceKey.create(

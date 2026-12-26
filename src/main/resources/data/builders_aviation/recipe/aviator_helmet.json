@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [
-    "LGL",
-    "BHB",
-    "WPW"
+    "LPL",
+    "GBG",
+    "WHW"
   ],
   "key": {
     "L": "minecraft:leather",

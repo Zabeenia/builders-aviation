@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_crafted": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "builders_aviation:cooking_pot_helmet"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_crafted"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "builders_aviation:cooking_pot_helmet"
+    ]
+  }
+}
