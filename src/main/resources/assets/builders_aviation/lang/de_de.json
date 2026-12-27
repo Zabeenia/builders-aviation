@@ -18,7 +18,7 @@
   "config.builders_aviation.invalid_value": "Ungültiger Wert. Bitte Wertebereich prüfen.",
   "config.builders_aviation.save_failed": "Speichern fehlgeschlagen.",
   "item.builders_aviation.cooking_pot_helmet": "Topfhelm",
-  "tooltip.builders_aviation.cooking_pot_helmet.title": "Die fantastischen fliegenden Fettuccine-Brüder",
-  "tooltip.builders_aviation.cooking_pot_helmet.subtitle": "wären neidisch!",
+  "tooltip.builders_aviation.cooking_pot_helmet.title": "Die fantastischen fliegenden",
+  "tooltip.builders_aviation.cooking_pot_helmet.subtitle": "Fettuccine-Brüder wären neidisch!",
   "tooltip.builders_aviation.cooking_pot_helmet.description": "Keine Kanone erforderlich!"
 }

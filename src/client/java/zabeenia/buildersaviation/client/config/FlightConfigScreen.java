@@ -44,7 +44,7 @@ public final class FlightConfigScreen extends Screen {
         int top = Math.max(10, (height - 200) / 2);
 
         // Überschrift
-        addRenderableOnly(new StringWidget(
+        addRenderableWidget(new StringWidget(
                 left, top, 280, 20, title, font
         ));
 
@@ -58,7 +58,7 @@ public final class FlightConfigScreen extends Screen {
                     keys[i]
             );
 
-            addRenderableOnly(new StringWidget(
+            addRenderableWidget(new StringWidget(
                     left, y, font.width(label), 20, label, font
             ));
 
@@ -74,7 +74,7 @@ public final class FlightConfigScreen extends Screen {
         }
 
         // Hinweis zur Übernahme der Einstellungen
-        addRenderableOnly(new StringWidget(
+        addRenderableWidget(new StringWidget(
                 left, top + 130, 280, 12,
                 Component.translatable(
                         "config.builders_aviation.restart_required"
@@ -83,7 +83,7 @@ public final class FlightConfigScreen extends Screen {
         ));
 
         // Fehlermeldungen
-        errorMessage = addRenderableOnly(new StringWidget(
+        errorMessage = addRenderableWidget(new StringWidget(
                 left, top + 144, 280, 12,
                 Component.empty(), font
         ));
