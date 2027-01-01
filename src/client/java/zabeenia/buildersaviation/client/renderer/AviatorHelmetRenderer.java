@@ -3,24 +3,26 @@ package zabeenia.buildersaviation.client.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.component.DyedItemColor;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 
 import zabeenia.buildersaviation.BuilderSAviationSurvivalFlight;
 import zabeenia.buildersaviation.client.model.AviatorHelmetModel;
 import zabeenia.buildersaviation.item.ModItems;
 import org.jspecify.annotations.NonNull;
 
-public class AviatorHelmetRenderer
-        extends RenderLayer<AvatarRenderState, PlayerModel> {
+public class AviatorHelmetRenderer<
+        S extends HumanoidRenderState,
+        M extends HumanoidModel<S>>
+        extends RenderLayer<S, M> {
 
     private static final Identifier TEXTURE =
             BuilderSAviationSurvivalFlight.id(
@@ -40,7 +42,7 @@ public class AviatorHelmetRenderer
     private final ModelPart helmet;
 
     public AviatorHelmetRenderer(
-            RenderLayerParent<AvatarRenderState, PlayerModel> parent
+            RenderLayerParent<S, M> parent
     ) {
         super(parent);
 
@@ -54,7 +56,7 @@ public class AviatorHelmetRenderer
             @NonNull PoseStack poseStack,
             @NonNull SubmitNodeCollector submitNodeCollector,
             int lightCoords,
-            AvatarRenderState state,
+            S state,
             float yRot,
             float xRot
     ) {
