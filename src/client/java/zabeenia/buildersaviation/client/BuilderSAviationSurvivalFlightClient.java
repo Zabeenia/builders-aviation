@@ -1,50 +1,31 @@
 package zabeenia.buildersaviation.client;
 
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
-import net.minecraft.client.renderer.entity.ArmorStandRenderer;
-import net.minecraft.client.renderer.entity.player.AvatarRenderer;
-
+import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
 import zabeenia.buildersaviation.client.renderer.AviatorHelmetRenderer;
 import zabeenia.buildersaviation.client.renderer.CookingPotHelmetRenderer;
 import zabeenia.buildersaviation.client.tooltip.FlightTooltipDisplay;
+import zabeenia.buildersaviation.item.ModItems;
 
 public class BuilderSAviationSurvivalFlightClient
-		implements ClientModInitializer {
+        implements ClientModInitializer {
 
-	@Override
-	public void onInitializeClient() {
+    @Override
+    public void onInitializeClient() {
 
-		// Dynamische Flugzeitanzeige registrieren
-		FlightTooltipDisplay.initialize();
+        // Dynamische Flugzeitanzeige registrieren
+        FlightTooltipDisplay.initialize();
 
-		LivingEntityRenderLayerRegistrationCallback.EVENT.register(
-				(_, entityRenderer, registrationHelper, _) -> {
+// Fliegerhelm registrieren
+        ArmorRenderer.register(
+                _ -> new AviatorHelmetRenderer(),
+                ModItems.AVIATOR_HELMET
+        );
 
-					// Helme für Spieler registrieren
-					if (entityRenderer instanceof AvatarRenderer<?> avatarRenderer) {
-
-						registrationHelper.register(
-								new AviatorHelmetRenderer<>(avatarRenderer)
-						);
-
-						registrationHelper.register(
-								new CookingPotHelmetRenderer<>(avatarRenderer)
-						);
-					}
-
-					// Helme für Rüstungsständer registrieren
-					else if (entityRenderer instanceof ArmorStandRenderer armorStandRenderer) {
-
-						registrationHelper.register(
-								new AviatorHelmetRenderer<>(armorStandRenderer)
-						);
-
-						registrationHelper.register(
-								new CookingPotHelmetRenderer<>(armorStandRenderer)
-						);
-					}
-				}
-		);
-	}
+// Topfhelm registrieren
+        ArmorRenderer.register(
+                _ -> new CookingPotHelmetRenderer(),
+                ModItems.COOKING_POT_HELMET
+        );
+    }
 }

@@ -2,27 +2,25 @@ package zabeenia.buildersaviation.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
+import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.RenderLayerParent;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DyedItemColor;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 
 import zabeenia.buildersaviation.BuilderSAviationSurvivalFlight;
 import zabeenia.buildersaviation.client.model.AviatorHelmetModel;
-import zabeenia.buildersaviation.item.ModItems;
+
 import org.jspecify.annotations.NonNull;
 
-public class AviatorHelmetRenderer<
-        S extends HumanoidRenderState,
-        M extends HumanoidModel<S>>
-        extends RenderLayer<S, M> {
+public class AviatorHelmetRenderer implements ArmorRenderer {
 
     private static final Identifier TEXTURE =
             BuilderSAviationSurvivalFlight.id(
@@ -41,41 +39,38 @@ public class AviatorHelmetRenderer<
 
     private final ModelPart helmet;
 
-    public AviatorHelmetRenderer(
-            RenderLayerParent<S, M> parent
-    ) {
-        super(parent);
-
+    public AviatorHelmetRenderer() {
         this.helmet = AviatorHelmetModel.createBodyLayer()
                 .bakeRoot()
                 .getChild("Head");
     }
 
     @Override
-    public void submit(
+    public void render(
             @NonNull PoseStack poseStack,
             @NonNull SubmitNodeCollector submitNodeCollector,
+            @NonNull ItemStack stack,
+            @NonNull HumanoidRenderState state,
+            @NonNull EquipmentSlot slot,
             int lightCoords,
-            S state,
-            float yRot,
-            float xRot
+            @NonNull HumanoidModel<HumanoidRenderState> contextModel
     ) {
-        if (!state.headEquipment.is(ModItems.AVIATOR_HELMET)) {
+        if (slot != EquipmentSlot.HEAD) {
             return;
         }
 
         poseStack.pushPose();
 
-        getParentModel().root().translateAndRotate(poseStack);
-        getParentModel().head.translateAndRotate(poseStack);
+        contextModel.root().translateAndRotate(poseStack);
+        contextModel.head.translateAndRotate(poseStack);
 
         // Gespeicherte Helmfarbe auslesen
         DyedItemColor dyedColor =
-                state.headEquipment.get(DataComponents.DYED_COLOR);
+                stack.get(DataComponents.DYED_COLOR);
 
         if (dyedColor == null) {
 
-            // Ungefärbten Helm mit Originaltextur darstellen
+            // Originaltextur darstellen
             submitNodeCollector.submitModelPart(
                     helmet,
                     poseStack,
