@@ -2,6 +2,7 @@ package zabeenia.buildersaviation.client;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
+import net.minecraft.client.renderer.entity.ArmorStandRenderer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 
 import zabeenia.buildersaviation.client.renderer.AviatorHelmetRenderer;
@@ -20,16 +21,27 @@ public class BuilderSAviationSurvivalFlightClient
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register(
 				(_, entityRenderer, registrationHelper, _) -> {
 
+					// Helme für Spieler registrieren
 					if (entityRenderer instanceof AvatarRenderer<?> avatarRenderer) {
 
-						// Fliegerhelm registrieren
 						registrationHelper.register(
-								new AviatorHelmetRenderer(avatarRenderer)
+								new AviatorHelmetRenderer<>(avatarRenderer)
 						);
 
-						// Topfhelm registrieren
 						registrationHelper.register(
-								new CookingPotHelmetRenderer(avatarRenderer)
+								new CookingPotHelmetRenderer<>(avatarRenderer)
+						);
+					}
+
+					// Helme für Rüstungsständer registrieren
+					else if (entityRenderer instanceof ArmorStandRenderer armorStandRenderer) {
+
+						registrationHelper.register(
+								new AviatorHelmetRenderer<>(armorStandRenderer)
+						);
+
+						registrationHelper.register(
+								new CookingPotHelmetRenderer<>(armorStandRenderer)
 						);
 					}
 				}
